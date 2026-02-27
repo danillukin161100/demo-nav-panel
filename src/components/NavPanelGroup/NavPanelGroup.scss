@@ -1,0 +1,27 @@
+.nav-panel__group {
+  padding: 0 16px;
+
+  &__title {
+    font-weight: 600;
+    user-select: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 32px;
+    overflow: hidden;
+  }
+
+  &__icon {
+    transition: .3s;
+
+    &--close {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &__content {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+}

@@ -1,0 +1,112 @@
+/* VSCodePanels.css */
+.vscode-panels {
+  display: flex;
+  user-select: none;
+
+  &-vertical {
+    flex-direction: column;
+  }
+
+  &-horizontal {
+    flex-direction: row;
+  }
+}
+
+.vscode-panel {
+  overflow: hidden;
+  flex-shrink: 1;
+
+  &.collapsed {
+    flex-shrink: 0;
+  }
+}
+
+.panel-header {
+  padding: 8px 12px;
+  background-color: #3c3c3c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  border-bottom: 1px solid #4a4a4a;
+
+  &:hover {
+    background-color: #4a4a4a;
+  }
+}
+
+.collapse-icon {
+  font-size: 12px;
+
+  &.collapsed {
+    transform: rotate(-90deg);
+  }
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #969696;
+}
+
+.panel-content {
+  padding: 12px;
+  height: calc(100% - 40px);
+  overflow: auto;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #2d2d2d;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+  }
+}
+
+/* Ресайз хендлы */
+.panel-resize-handle {
+  background-color: #3e3e42;
+  z-index: 10;
+  flex: 0 0 auto;
+
+  &-vertical {
+    height: 4px;
+    width: 100%;
+    cursor: row-resize;
+  }
+
+  &-horizontal {
+    width: 4px;
+    height: 100%;
+    cursor: col-resize;
+  }
+
+  &:active {
+    background-color: #007acc;
+  }
+
+  &:hover {
+    background-color: #007acc;
+  }
+}
+
+/* Свернутая панель */
+.vscode-panel.collapsed {
+  .panel-header {
+    border-bottom: none;
+  }
+
+  .panel-title {
+    writing-mode: horizontal-tb;
+  }
+}
